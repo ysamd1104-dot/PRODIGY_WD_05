@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Phosphor Icons for elegant weather icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dynamic Background Elements -->
+        <div class="bg-blur blur-1"></div>
+        <div class="bg-blur blur-2"></div>
+
+        <main class="glass-panel">
+            <header class="header-card bento-card">
+                <form id="search-form" class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search for a city..." autocomplete="off">
+                    <button type="button" id="location-btn" class="icon-btn" title="Current Location">
+                        <i class="ph ph-crosshair"></i>
+                    </button>
+                </form>
+                <div id="search-results" class="search-results hidden"></div>
+            </header>
+
+            <div id="loading" class="loading hidden bento-card">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden bento-card">
+                <i class="ph ph-warning-circle"></i>
+                <p id="error-text">City not found</p>
+            </div>
+
+            <div id="weather-content" class="weather-content hidden">
+                <section class="current-weather bento-card">
+                    <div class="location-info">
+                        <h1 id="city-name">London</h1>
+                        <p id="current-date">Monday, 28 Aug</p>
+                    </div>
+                    
+                    <div class="temperature-container">
+                        <div class="weather-icon-main">
+                            <i id="main-icon" class="ph-fill ph-sun"></i>
+                        </div>
+                        <div class="temperature-info">
+                            <h2 class="temp"><span id="temp-value">22</span>°C</h2>
+                            <p class="weather-description" id="weather-description">Clear Sky</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="weather-details">
+                    <div class="detail-card bento-card">
+                        <div class="detail-icon-wrapper">
+                            <i class="ph ph-thermometer"></i>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Feels Like</span>
+                            <span class="detail-value" id="feels-like">24°C</span>
+                        </div>
+                    </div>
+                    <div class="detail-card bento-card">
+                        <div class="detail-icon-wrapper">
+                            <i class="ph ph-drop"></i>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity">45%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card bento-card">
+                        <div class="detail-icon-wrapper">
+                            <i class="ph ph-wind"></i>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="wind-speed">12 km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-card bento-card">
+                        <div class="detail-icon-wrapper">
+                            <i class="ph ph-sun-dim"></i>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">UV Index</span>
+                            <span class="detail-value" id="uv-index">5</span>
+                        </div>
+                    </div>
+                    <div class="detail-card bento-card">
+                        <div class="detail-icon-wrapper">
+                            <i class="ph ph-leaf"></i>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">AQI</span>
+                            <span class="detail-value" id="aqi-value">Good</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="forecast bento-card">
+                    <h3>7-Day Forecast</h3>
+                    <div class="forecast-container" id="forecast-container">
+                        <!-- Forecast cards injected here via JS -->
+                    </div>
+                </section>
+
+                <section class="hourly-forecast bento-card">
+                    <h3>24-Hour Forecast</h3>
+                    <div class="forecast-container" id="hourly-container">
+                        <!-- Hourly cards injected here via JS -->
+                    </div>
+                </section>
+
+                <section class="chart-section bento-card">
+                    <h3>Temperature Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
